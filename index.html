@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wo oder wohin? – Wechselpräpositionen A2</title>
+  <meta name="claude:search" content="Eine Deutsch-Übung für Niveau A2 zu Wechselpräpositionen mit Dativ und Akkusativ. Lernende ziehen Präpositionen per Drag and Drop in 20 Lückensätze mit Bildern, prüfen ihre Antworten und sammeln Sterne. Lückentext, Grammatikübung, DaF-Arbeitsblatt.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Wo oder wohin?</h1>
+    <div class="topbar-right">
+      <span id="starCounter" class="star-counter" aria-live="polite">⭐ 0 / 20</span>
+      <button id="fontMinus" class="icon-btn" title="Schrift kleiner" aria-label="Schrift kleiner">A−</button>
+      <button id="fontPlus" class="icon-btn" title="Schrift größer" aria-label="Schrift größer">A+</button>
+    </div>
+  </header>
+
+  <!-- Startseite mit Regel -->
+  <main id="intro" class="screen">
+    <section class="card">
+      <h2>Die Regel: Wechselpräpositionen</h2>
+      <p>Diese 9 Präpositionen stehen mit <b>Dativ</b> oder mit <b>Akkusativ</b>:</p>
+      <p class="prep-list">an · auf · hinter · in · neben · über · unter · vor · zwischen</p>
+
+      <div class="rule-grid">
+        <div class="rule wo">
+          <h3>📍 Wo? → Dativ</h3>
+          <p>Etwas ist schon an einem Ort. Keine Bewegung zum Ziel.</p>
+          <p class="verbs">liegen · stehen · sitzen · hängen · sein</p>
+          <p class="articles">dem · der · dem · den (Plural)</p>
+          <div class="example">
+            <div class="scene-holder" data-example="wo"></div>
+            <p><i>Wo liegt die Katze?</i><br>Die Katze liegt <b>auf dem</b> Sofa.</p>
+          </div>
+        </div>
+        <div class="rule wohin">
+          <h3>➡️ Wohin? → Akkusativ</h3>
+          <p>Jemand bringt etwas an einen neuen Ort. Es gibt eine Bewegung.</p>
+          <p class="verbs">legen · stellen · setzen · hängen · gehen</p>
+          <p class="articles">den · die · das · die (Plural)</p>
+          <div class="example">
+            <div class="scene-holder" data-example="wohin"></div>
+            <p><i>Wohin springt die Katze?</i><br>Die Katze springt <b>auf das</b> Sofa.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>So funktioniert die Übung</h3>
+      <ol class="howto">
+        <li>Lies den Satz und schau auf das Bild.</li>
+        <li>Zieh die richtige Präposition in die Lücke. <br><small>Oder: erst die Karte antippen, dann die Lücke antippen.</small></li>
+        <li>Klick auf <b>Prüfen</b>. Für jede richtige Antwort bekommst du einen ⭐.</li>
+      </ol>
+      <p>Es gibt 2 Runden mit je 10 Sätzen.</p>
+      <button id="startBtn" class="btn primary big">Los geht's!</button>
+    </section>
+  </main>
+
+  <!-- Übung -->
+  <main id="exercise" class="screen hidden">
+    <div class="round-head">
+      <h2 id="roundTitle">Runde 1 von 2</h2>
+      <button id="ruleBtn" class="btn small ghost">Regel ansehen</button>
+    </div>
+    <ol id="sentences" class="sentences"></ol>
+
+    <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+
+    <div class="actions">
+      <button id="checkBtn" class="btn primary">Prüfen</button>
+      <button id="solutionBtn" class="btn hidden">Lösung zeigen</button>
+      <button id="retryBtn" class="btn hidden">Nochmal</button>
+      <button id="nextBtn" class="btn primary hidden">Weiter zu Runde 2</button>
+    </div>
+
+    <div id="poolWrap" class="pool-wrap">
+      <div class="pool-label">Präpositionen</div>
+      <div id="pool" class="pool" aria-label="Wortkarten"></div>
+    </div>
+  </main>
+
+  <!-- Ergebnis -->
+  <main id="result" class="screen hidden">
+    <section class="card center">
+      <h2>Geschafft!</h2>
+      <div id="resultStars" class="result-stars"></div>
+      <p id="resultText" class="result-text"></p>
+      <button id="restartBtn" class="btn primary big">Von vorn beginnen</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
